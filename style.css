@@ -138,7 +138,7 @@ justify-content: center;
 -webkit-box-align: center;
 -ms-flex-align: center;
 align-items: center;
-color: #bd7d21;
+color: #c8872c;
   height: 100%;
 padding: 10px 15px;
 }
@@ -146,7 +146,7 @@ padding: 10px 15px;
 color: #e7931d;
 }
 #nav li.current a{
-background: #955e10;
+background: #b07318;
 color: #120600;
 }
 .home .wrap{
@@ -398,14 +398,133 @@ color: #d3c27c;
 font-size: 25px;
 margin:0 0 40px;
 }
-.profile-photo{
-float: left;
-margin: 5px 35px 20px 0;
+/* Profile page */
+.profile-intro::after{
+  content: "";
+  display: block;
+  clear: both;
 }
-.profile::after{
-content: "";
-display: block;
-clear: both;
+.profile-photo{
+  float: left;
+  margin: 5px 35px 20px 0;
+  border: 1px solid #a03f1c;
+  padding: 6px;
+  background: rgba(0,0,0,0.2);
+  box-sizing: content-box;
+}
+.profile-tagline{
+  color: #d3c27c;
+  font-family: 'classgarmnd_btbold_italic';
+  font-size: 22px;
+  margin: 0 0 10px;
+}
+.profile-section{
+  margin: 45px 0 0;
+}
+.profile-section h3{
+  color: #d3c27c;
+  font-family: 'classgarmnd_btbold_italic';
+  font-size: 23px;
+  border-bottom: 1px solid #a03f1c;
+  padding: 0 0 10px;
+  margin: 0 0 20px;
+}
+.profile-section h4{
+  color: #dedede;
+  font-size: 16px;
+  letter-spacing: 0.5px;
+  margin: 0;
+}
+.guru-list{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+.guru{
+  background: rgba(0,0,0,0.25);
+  border-left: 3px solid #d3c27c;
+  padding: 15px 18px;
+}
+.guru h4{
+  text-transform: uppercase;
+  font-size: 14px;
+}
+.guru p{
+  font-size: 15px;
+  font-style: italic;
+  margin: 6px 0 0;
+}
+.timeline{
+  border-left: 2px solid #a03f1c;
+  margin-left: 6px;
+}
+.timeline-item{
+  position: relative;
+  padding: 0 0 30px 28px;
+}
+.timeline-item:last-child{
+  padding-bottom: 5px;
+}
+.timeline-item::before{
+  content: "";
+  position: absolute;
+  left: -8px;
+  top: 3px;
+  width: 10px;
+  height: 10px;
+  border: 2px solid #d3c27c;
+  border-radius: 50%;
+  background: #551400;
+}
+.timeline-head{
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 5px 15px;
+}
+.timeline-tag{
+  color: #d3c27c;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.timeline-sub{
+  font-size: 15px;
+  font-style: italic;
+  opacity: 0.8;
+  margin: 4px 0 10px;
+}
+.timeline-item p{
+  margin-bottom: 10px;
+}
+.artist-list{
+  columns: 2;
+  column-gap: 30px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 16px;
+}
+.artist-list li, .honours-list li{
+  position: relative;
+  break-inside: avoid;
+  margin: 0 0 8px;
+  padding-left: 18px;
+}
+.artist-list li::before, .honours-list li::before{
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  width: 6px;
+  height: 6px;
+  background: #d3c27c;
+  transform: rotate(45deg);
+}
+.honours-list{
+  list-style: none;
+  padding: 0;
+  margin: 0;
 }
 #footer{
 background:#200600;
@@ -716,6 +835,19 @@ display: -webkit-box;display: -ms-flexbox;display: flex;
     width: 130px;
     height: auto;
     margin: 5px 20px 15px 0;
+    padding: 4px;
+  }
+  .profile-section{
+    margin-top: 35px;
+  }
+  .guru-list{
+    grid-template-columns: 1fr;
+  }
+  .artist-list{
+    columns: 1;
+  }
+  .timeline-item{
+    padding-left: 20px;
   }
   .gallery li{
     width: 33.333%;
