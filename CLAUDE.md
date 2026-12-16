@@ -21,3 +21,9 @@ Each year a new event page is added by copying the previous one:
 1. Copy the previous `gurupoornimaYYYY.html` to `gurupoornima<new year>.html`. The page uses a `.fullwidth` block of brochure images and a `.btn-wrap > a.btn` "Download PDF" link.
 2. Add the brochure images to `images/` (e.g. `images/Gurupurnima-2026-1.jpg`) and the PDF to the repo root (e.g. `Gurupurnima-2026_Taal_mandir.pdf`).
 3. In `index.html`, point the `.homecontent .col2 .other` link (button image `images/btn-gurupurnima.png`) at the new page, and update its `alt` and `title` text.
+4. Update the SEO metadata on the new page so it doesn't duplicate last year's: `<title>`, meta `description`, `link rel="canonical"`, the `og:*` tags (`og:url`, `og:image` → new brochure), the visually hidden `<h1>`, the brochure images' `alt` text (date, venue, performers), and the `Event` JSON-LD block (name, `startDate`/`endDate` with `+05:30`, performers, images).
+5. Add the new page to `sitemap.xml`, update the `<lastmod>` of any changed pages, and point the "Gurupurnima celebration" link in `taalmandir.html` at the new page.
+
+## SEO conventions
+
+Every page's `<head>` carries a unique title and description, a canonical URL on `https://satishtabla.in/`, Open Graph tags and, where relevant, JSON-LD (`Person` + `EducationalOrganization` on the home page, `Event` on Gurupurnima pages). New pages should follow the same pattern and be added to `sitemap.xml`. Content images need descriptive `alt` text; below-the-fold thumbnails use `loading="lazy"`.
