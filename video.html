@@ -3,7 +3,7 @@
 <head>
 <title>Sathish Babu - Videos</title>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
 <meta name="description" content="Excerpts from perfomances" />
 <meta name="keywords" content="Tabla, tabla player, sathish babu, satish babu, tabla teacher, indian percussion, indian music, ustad allarakha, punjab kharana, download mp3, videos" />
 <meta name="author" content="Felix A J" />
@@ -16,7 +16,7 @@
 <body>
 <div id="container">
   <div class="menuoverlay"></div>
-  <a class="btnmenu"><span></span><span></span><span></span></a>
+  <button type="button" class="btnmenu" aria-label="Menu" aria-controls="nav" aria-expanded="false"><span></span><span></span><span></span></button>
 	<ul id="nav">
         <li><a href="index.html" title="Home">Home</a></li>
         <li><a href="profile.html" title="Profile">Profile</a></li>
@@ -78,10 +78,10 @@
 <script type="text/javascript" src="js/lightbox.js"></script>
 <script>
     $('.btnmenu').click(function(){
-      $('#container').toggleClass('open');
+      var open = $('#container').toggleClass('open').hasClass('open'); $('.btnmenu').attr('aria-expanded', String(open));
     });
     $('.menuoverlay').click(function(){
-      $('#container').toggleClass('open');
+      var open = $('#container').toggleClass('open').hasClass('open'); $('.btnmenu').attr('aria-expanded', String(open));
     });
 </script>
 </body>

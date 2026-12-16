@@ -56,12 +56,18 @@ border:0;
 max-width: 100%;
 }
 a{
-outline:none;
 color:#d3c27c;
 text-decoration:none;
 }
 a:hover{
 color:#fff;
+}
+a:focus-visible, button:focus-visible, audio:focus-visible{
+outline:2px solid #fff;
+outline-offset:2px;
+}
+#nav li a:focus-visible{
+outline-offset:-4px;
 }
 hr{
 	height:1px;
@@ -90,7 +96,6 @@ strong{
 font-size:14px;
 }
 audio{
-  outline: none;
   height: 25px;
   width: 265px;
   margin: 0 0 2px;
@@ -393,6 +398,15 @@ color: #d3c27c;
 font-size: 25px;
 margin:0 0 40px;
 }
+.profile-photo{
+float: left;
+margin: 5px 35px 20px 0;
+}
+.profile::after{
+content: "";
+display: block;
+clear: both;
+}
 #footer{
 background:#200600;
 font-size: 15px;
@@ -615,6 +629,7 @@ display: -webkit-box;display: -ms-flexbox;display: flex;
   }
   .btnmenu{
     cursor: pointer;
+    border: 0;
     background: #a74c0b;
     border-radius: 4px;
     display: block;
@@ -647,9 +662,11 @@ display: -webkit-box;display: -ms-flexbox;display: flex;
     background-size: cover;
     -webkit-transition: all ease .3s;-o-transition: all ease .3s;transition: all ease .3s;
     right: -210px;
+    visibility: hidden;
   }
   .open #nav{
     right: 7px;
+    visibility: visible;
   }
   .spotlight {
     padding: 0px 1px 0;
@@ -694,6 +711,11 @@ display: -webkit-box;display: -ms-flexbox;display: flex;
     padding: 40px 20px;
     clear: both;
     min-height: 300px;
+  }
+  .profile-photo{
+    width: 130px;
+    height: auto;
+    margin: 5px 20px 15px 0;
   }
   .gallery li{
     width: 33.333%;
